@@ -29,7 +29,7 @@ Use the full path to the official compiler if it is not on PATH. Expected output
 
 ## Help wanted
 
-We welcome reproducibility reports from Radeon VII, Vega 56/64 and Instinct MI50/MI60 owners. The Radeon Pro VII result is a single community-reported smoke test; other device variants remain unqualified. See [contributing](CONTRIBUTING.md). See [contributing](CONTRIBUTING.md).
+We welcome reproducibility reports from Radeon VII, Vega 56/64 and Instinct MI50/MI60 owners. The Radeon Pro VII result is a single community-reported smoke test; other device variants remain unqualified. See [contributing](CONTRIBUTING.md).
 
 ## Roadmap
 
