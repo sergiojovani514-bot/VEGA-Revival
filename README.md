@@ -6,7 +6,7 @@ Independent, community-driven Vulkan compute research for AMD Vega GPUs, startin
 
 ## What has been demonstrated
 
-On one Radeon VII under Windows 10, project experiments verified Vulkan compute, CPU-reference-checked GEMM, packed FP16 instructions and an experimental PyTorch Vulkan inference path. The included smoke test checks a staged host-to-device-to-host computation (41 → 42). It intentionally accepts only Radeon VII PCI 1002:66AF; other devices are not yet qualified.
+On one Radeon VII under Windows 10, project experiments verified Vulkan compute, CPU-reference-checked GEMM, packed FP16 instructions and an experimental PyTorch Vulkan inference path. The included smoke test checks a staged host-to-device-to-host computation (41 → 42). It accepts AMD device IDs 1002:66AF and 1002:66A1. The 66A1 result is a community-reported Radeon Pro VII run documented in [the test record](SMOKE_TEST.md); matching an ID is only a device-selection gate and does not qualify every product that may report that ID.
 
 See [research results](docs/results.md) for measured numbers and limitations. The full GEMM and PyTorch harnesses are not included in this initial candidate.
 
@@ -29,7 +29,7 @@ Use the full path to the official compiler if it is not on PATH. Expected output
 
 ## Help wanted
 
-We welcome reproducibility reports from Radeon VII, Vega 56/64 and Instinct MI50/MI60 owners. Support for devices other than the tested Radeon VII is a research goal, not a claim. See [contributing](CONTRIBUTING.md).
+We welcome reproducibility reports from Radeon VII, Vega 56/64 and Instinct MI50/MI60 owners. The Radeon Pro VII result is a single community-reported smoke test; other device variants remain unqualified. See [contributing](CONTRIBUTING.md). See [contributing](CONTRIBUTING.md).
 
 ## Roadmap
 
