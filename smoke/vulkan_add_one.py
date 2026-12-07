@@ -2,7 +2,8 @@ import argparse, struct, sys
 from pathlib import Path
 import vulkan as vk
 
-AMD, RADEON_VII = 0x1002, 0x66AF
+AMD_VENDOR_ID = 0x1002
+ACCEPTED_AMD_DEVICE_IDS = frozenset((0x66AF, 0x66A1))
 
 def require(ok, message):
     if not ok: raise RuntimeError(message)
@@ -15,8 +16,8 @@ def main():
         pApplicationInfo=vk.VkApplicationInfo(sType=vk.VK_STRUCTURE_TYPE_APPLICATION_INFO,pApplicationName='VEGA Vulkan Compute Qualification',applicationVersion=1,pEngineName='none',engineVersion=1,apiVersion=vk.VK_MAKE_VERSION(1,1,0))),None)
     device=None; buffers=[]; memories=[]; owned={}
     try:
-        physical=next((d for d in vk.vkEnumeratePhysicalDevices(instance) if (lambda p:p.vendorID==AMD and p.deviceID==RADEON_VII)(vk.vkGetPhysicalDeviceProperties(d))),None)
-        require(physical is not None,'Radeon VII PCI 1002:66AF not enumerated')
+        physical=next((d for d in vk.vkEnumeratePhysicalDevices(instance) if (lambda p:p.vendorID==AMD_VENDOR_ID and p.deviceID in ACCEPTED_AMD_DEVICE_IDS)(vk.vkGetPhysicalDeviceProperties(d))),None)
+        require(physical is not None,'no accepted AMD device found (expected vendor 0x1002 and device ID 0x66af or 0x66a1)')
         props=vk.vkGetPhysicalDeviceProperties(physical); families=vk.vkGetPhysicalDeviceQueueFamilyProperties(physical)
         qi=next((i for i,q in enumerate(families) if q.queueCount and q.queueFlags&vk.VK_QUEUE_COMPUTE_BIT),None); require(qi is not None,'no compute queue')
         print(f'device={props.deviceName} vendor=0x{props.vendorID:04x} device=0x{props.deviceID:04x}')
